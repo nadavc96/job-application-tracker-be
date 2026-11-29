@@ -15,23 +15,33 @@ export async function insertStatusHistory(
   );
 }
 
-export async function getUserFlow(userID: string) {
-  const result = await pool.query<{
-    source: string;
-    target: string;
-    value: string;
-  }>(
-    `SELECT source, target, COUNT(*) AS value
+export async function getUserFlow(userID: string): Promise<StatusFlow[]> {
+  const result = await pool.query<StatusFlow>(
+    `SELECT source, target, COUNT(*)::int AS value
      FROM (
        SELECT status AS source,
-              LEAD(status) OVER (PARTITION BY app_id ORDER BY changed_at, id) AS target
+       LEAD(status) OVER (PARTITION BY app_id ORDER BY changed_at, id) AS target
        FROM status_history
        WHERE user_id = $1
-     ) t
+     ) AS transitions
      WHERE target IS NOT NULL
      GROUP BY source, target`,
     [userID],
   );
 
-  return (await result).rows.map((r) => ({ ...r, value: Number(r.value) }));
+  return result.rows;
+}
+
+export async function getReachedStatusCount(
+  userID: string,
+  statuses: string[],
+): Promise<number> {
+  const result = await pool.query<{ count: number }>(
+    `SELECT COUNT(DISTINCT app_id)::int AS count
+    FROM status_history
+    WHERE user_id = $1 AND status = ANY($2)`,
+    [userID, status],
+  );
+
+  return result.rows[0]?.count ?? 0;
 }

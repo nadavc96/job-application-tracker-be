@@ -99,3 +99,14 @@ export async function getApplicationStatus(
 
   return result.rows[0]?.status ?? null;
 }
+
+export async function getTotalApplications(userID: string): Promise<number> {
+  const result = await pool.query<{ count: number }>(
+    `SELECT COUNT(*)::int AS count
+    FROM applications
+    WHERE user_id = $1`,
+    [userID],
+  );
+
+  return result.rows[0]?.count ?? 0;
+}
