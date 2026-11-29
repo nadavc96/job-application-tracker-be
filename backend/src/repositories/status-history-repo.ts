@@ -40,7 +40,7 @@ export async function getReachedStatusCount(
     `SELECT COUNT(DISTINCT app_id)::int AS count
     FROM status_history
     WHERE user_id = $1 AND status = ANY($2)`,
-    [userID, status],
+    [userID, statuses],
   );
 
   return result.rows[0]?.count ?? 0;
