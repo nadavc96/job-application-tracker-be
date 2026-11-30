@@ -1,4 +1,3 @@
-// created analyticsResponse type and anlytics service
 import { Request, Response } from "express";
 import * as analyticsService from "../services/analytics-service";
 

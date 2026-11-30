@@ -19,8 +19,7 @@ app.use(
 );
 
 app.use("/auth", authRouter);
-app.use("/api", applicationRouter);
-app.use("/analytics", analyticsRouter);
+app.use("/api", applicationRouter, analyticsRouter);
 
 app.use(errorHandler);
 
