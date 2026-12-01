@@ -13,12 +13,23 @@ export async function getAnalytics(userID: string): Promise<AnalyticsResponse> {
     getUserFlow(userID),
   ]);
 
+  const leftApplied = flows
+    .filter((f) => f.source === "applied")
+    .reduce((sum, f) => sum + f.value, 0);
+  const noResponse = total - leftApplied;
+
   return {
     total,
     rates: {
       interview: total === 0 ? 0 : interview / total,
       offer: total === 0 ? 0 : offer / total,
     },
-    flows,
+    flows:
+      noResponse > 0
+        ? [
+            ...flows,
+            { source: "applied", target: "no response", value: noResponse },
+          ]
+        : flows,
   };
 }
