@@ -1,23 +1,26 @@
-import { Search, LogOut } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useLogout } from "@/hooks/useLogout";
 import { AddApplicationDialog } from "./add-application-dialog";
 import type { APPLICATION } from "@/types/application";
+import { SearchInput } from "./search-input";
 
 interface NavbarProps {
-  addApplication: (app: APPLICATION) => void;
-  searchTerm: string;
-  onSearchChange: (value: string) => void;
+  addApplication?: (app: APPLICATION) => void;
+  searchTerm?: string;
+  onSearchChange?: (value: string) => void;
 }
 
 export function Navbar({
   addApplication,
-  searchTerm,
+  searchTerm = "",
   onSearchChange,
 }: NavbarProps) {
   const handleLogout = useLogout();
+  const { pathname } = useLocation();
+
+  const isActive = (path: string) => pathname.startsWith(path);
 
   return (
     <header className="border-b bg-background">
@@ -37,13 +40,13 @@ export function Navbar({
           <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             <Link
               to={"/dashboard"}
-              className="px-3 py-1.5 rounded-md text-sm font-medium bg-muted whitespace-nowrap"
+              className={`px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted whitespace-nowrap ${isActive("/dashboard") ? "bg-muted" : ""}`}
             >
               Dashboard
             </Link>
             <Link
               to={"/analytics"}
-              className="px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground whitespace-nowrap"
+              className={`px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted whitespace-nowrap  ${isActive("/analytics") ? "bg-muted" : ""}`}
             >
               Analytics
             </Link>
@@ -52,18 +55,16 @@ export function Navbar({
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {/* Search: inline from md up, moves below header on mobile */}
-          <div className="relative hidden md:block w-48 lg:w-64">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search companies, roles..."
-              className="pl-8 h-8"
-              value={searchTerm}
-              onChange={(e) => onSearchChange(e.target.value)}
-            />
-          </div>
-
-          <AddApplicationDialog addApplication={addApplication} />
-
+          {!isActive("/analytics") && onSearchChange && addApplication && (
+            <>
+              <SearchInput
+                value={searchTerm}
+                onChange={onSearchChange}
+                className="hidden md:block w-48 lg:w-64"
+              />
+              <AddApplicationDialog addApplication={addApplication} />
+            </>
+          )}
           <Button
             variant="outline"
             size="sm"
@@ -77,15 +78,13 @@ export function Navbar({
       </div>
 
       {/* Search row: only rendered below md */}
-      <div className="md:hidden px-4 pb-3">
-        <div className="relative">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Search companies, roles..."
-            className="pl-8 h-8 w-full"
-          />
+      {!isActive("/analytics") && onSearchChange && (
+        <div className="md:hidden px-4 pb-3">
+          <div className="relative">
+            <SearchInput value={searchTerm} onChange={onSearchChange} />
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }
