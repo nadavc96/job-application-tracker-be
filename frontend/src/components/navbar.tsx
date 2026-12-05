@@ -14,7 +14,7 @@ interface NavbarProps {
 
 export function Navbar({
   addApplication,
-  searchTerm = "",
+  searchTerm,
   onSearchChange,
 }: NavbarProps) {
   const handleLogout = useLogout();
@@ -58,7 +58,7 @@ export function Navbar({
           {!isActive("/analytics") && onSearchChange && addApplication && (
             <>
               <SearchInput
-                value={searchTerm}
+                value={searchTerm ?? ""}
                 onChange={onSearchChange}
                 className="hidden md:block w-48 lg:w-64"
               />
@@ -81,7 +81,7 @@ export function Navbar({
       {!isActive("/analytics") && onSearchChange && (
         <div className="md:hidden px-4 pb-3">
           <div className="relative">
-            <SearchInput value={searchTerm} onChange={onSearchChange} />
+            <SearchInput value={searchTerm ?? ""} onChange={onSearchChange} />
           </div>
         </div>
       )}
