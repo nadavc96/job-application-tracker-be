@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { type STATS } from "@/types/application";
+import { type STATS } from "@/types/stats";
 
 interface StatCardProps {
   stat: STATS;
@@ -22,6 +22,7 @@ export function StatsCards({ stat, loading }: StatCardProps) {
         ) : (
           <span className={`text-2xl font-semibold ${color}`}>
             {stat.value}
+            {stat.suffix}
           </span>
         )}
       </CardContent>

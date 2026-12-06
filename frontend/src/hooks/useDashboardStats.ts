@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Briefcase, Activity, CalendarCheck, CheckCircle2 } from "lucide-react";
-import type { APPLICATION, STATS } from "@/types/application";
+import type { APPLICATION } from "@/types/application";
+import type { STATS } from "@/types/stats";
 
 export function useDashboardStats(applications: APPLICATION[]) {
   return useMemo<STATS[]>(() => {
