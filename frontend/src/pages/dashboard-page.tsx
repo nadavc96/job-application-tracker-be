@@ -2,7 +2,7 @@ import { ApplicationTable } from "@/components/application-table";
 import { Navbar } from "@/components/navbar";
 import { StatsCards } from "@/components/stats-card";
 import { useApplications } from "@/hooks/useApplications";
-import { useDashboardStats } from "@/hooks/useDashboardStats";
+import { useDashboardStats } from "@/hooks/useStats";
 import type { APPLICATION } from "@/types/application";
 import { useMemo, useState } from "react";
 
