@@ -1,4 +1,7 @@
-import { getTotalApplications } from "../repositories/application-repo";
+import {
+  getActiveStatusCount,
+  getTotalApplications,
+} from "../repositories/application-repo";
 import {
   getReachedStatusCount,
   getUserFlow,
@@ -11,6 +14,7 @@ export async function getAnalytics(userID: string): Promise<AnalyticsResponse> {
     getReachedStatusCount(userID, ["interview", "offer"]),
     getReachedStatusCount(userID, ["offer"]),
     getUserFlow(userID),
+    getActiveStatusCount(userID),
   ]);
 
   const leftApplied = flows
