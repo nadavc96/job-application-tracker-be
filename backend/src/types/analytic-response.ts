@@ -6,4 +6,5 @@ export type AnalyticsResponse = {
   total: number;
   rates: { interview: number; offer: number };
   flows: StatusFlow[];
+  statusCount: StatusCount[];
 };
