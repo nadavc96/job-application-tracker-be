@@ -1,3 +1,4 @@
+import { DonutChart } from "@/components/donut-chart";
 import { Navbar } from "@/components/navbar";
 import { AnalyticsSankey } from "@/components/snakey-chart";
 import { StatsCards } from "@/components/stats-card";
@@ -22,6 +23,7 @@ export function AnalyticsPage() {
               ))}
             </div>
             {data && <AnalyticsSankey flows={data.flows} />}
+            {data && <DonutChart statusCounts={data?.statusCount} />}
           </>
         )}
       </div>
