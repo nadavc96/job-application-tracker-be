@@ -9,7 +9,7 @@ import {
 import { AnalyticsResponse } from "../types/analytic-response";
 
 export async function getAnalytics(userID: string): Promise<AnalyticsResponse> {
-  const [total, interview, offer, flows] = await Promise.all([
+  const [total, interview, offer, flows, statusCount] = await Promise.all([
     getTotalApplications(userID),
     getReachedStatusCount(userID, ["interview", "offer"]),
     getReachedStatusCount(userID, ["offer"]),
@@ -35,5 +35,6 @@ export async function getAnalytics(userID: string): Promise<AnalyticsResponse> {
             { source: "applied", target: "no response", value: noResponse },
           ]
         : flows,
+    statusCount,
   };
 }
