@@ -32,9 +32,33 @@ export function buildSankeyGraph(flows: StatusFlow[]) {
   );
   if (forwardFlows.length === 0) return null;
 
-  const ids = [
-    ...new Set(forwardFlows.flatMap((f) => [f.source, targetKey(f)])),
-  ];
+  const isTerminal = (f: StatusFlow) =>
+    f.target === "rejected" || f.target === "no response";
+
+  // links that skip a stage get an invisible spacer node in between
+  const links = forwardFlows.flatMap((f) => {
+    const skips =
+      !isTerminal(f) && STAGE_RANK[f.target] - STAGE_RANK[f.source] > 1;
+
+    if (!skips) {
+      return [
+        {
+          source: f.source,
+          target: targetKey(f),
+          value: f.value,
+          colorKey: targetKey(f),
+        },
+      ];
+    }
+
+    const via = `via:${f.source}>${f.target}`;
+    return [
+      { source: f.source, target: via, value: f.value, colorKey: f.target },
+      { source: via, target: f.target, value: f.value, colorKey: f.target },
+    ];
+  });
+
+  const ids = [...new Set(links.flatMap((l) => [l.source, l.target]))];
 
   return sankey<any, any>()
     .nodeId((d: any) => d.id)
@@ -46,10 +70,6 @@ export function buildSankeyGraph(flows: StatusFlow[]) {
       [WIDTH - 160, HEIGHT - 10],
     ])({
     nodes: ids.map((id) => ({ id })),
-    links: forwardFlows.map((f) => ({
-      source: f.source,
-      target: targetKey(f),
-      value: f.value,
-    })),
+    links,
   });
 }

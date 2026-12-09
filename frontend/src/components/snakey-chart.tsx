@@ -15,20 +15,37 @@ export function AnalyticsSankey({ flows }: { flows: StatusFlow[] }) {
   return (
     <svg
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      className="mx-auto h-auto w-full max-w-3xl"
+      className="mx-auto h-auto w-full max-w-2xl"
     >
       {graph.links.map((l: any, i: number) => (
         <path
           key={i}
           d={linkPath(l) ?? undefined}
           fill="none"
-          stroke={NODE_STYLE[l.target.id]?.color}
+          stroke={NODE_STYLE[l.colorKey]?.color}
           strokeWidth={Math.max(1, l.width)}
           strokeOpacity={0.4}
         />
       ))}
 
       {graph.nodes.map((n: any) => {
+        // spacer node: draw it as part of the link band
+        if (n.id.startsWith("via:")) {
+          const target = n.id.split(">")[1];
+          return (
+            <rect
+              key={n.id}
+              x={n.x0}
+              y={n.y0}
+              width={n.x1 - n.x0}
+              height={n.y1 - n.y0}
+              fill={NODE_STYLE[target]?.color}
+              fillOpacity={0.4}
+            />
+          );
+        }
+
+        // real node: bar + label, as before
         const style = NODE_STYLE[n.id];
         const isRoot = n.depth === 0;
         return (
