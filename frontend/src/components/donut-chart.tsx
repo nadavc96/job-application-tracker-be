@@ -24,28 +24,30 @@ export function DonutChart({ statusCounts }: DonutChartProps) {
   }));
 
   return (
-    <PieChart
-      style={{
-        width: "100%",
-        height: "100%",
-        maxWidth: "500px",
-        maxHeight: "80vh",
-        aspectRatio: 1,
-      }}
-    >
-      <Pie
-        data={data}
-        dataKey="count"
-        nameKey="status"
-        innerRadius="55%"
-        outerRadius="80%"
-        paddingAngle={2}
-        stroke="none"
+    <div className="mx-auto w-full max-w-md">
+      <PieChart
+        style={{
+          width: "100%",
+          height: "100%",
+          maxWidth: "500px",
+          maxHeight: "80vh",
+          aspectRatio: 1,
+        }}
       >
-        <Label value="Active Applications" position="center" />
-      </Pie>
-      <Tooltip />
-      <Legend />
-    </PieChart>
+        <Pie
+          data={data}
+          dataKey="count"
+          nameKey="status"
+          innerRadius="55%"
+          outerRadius="80%"
+          paddingAngle={2}
+          stroke="none"
+        >
+          <Label value="Active Applications" position="center" />
+        </Pie>
+        <Tooltip />
+        <Legend />
+      </PieChart>
+    </div>
   );
 }

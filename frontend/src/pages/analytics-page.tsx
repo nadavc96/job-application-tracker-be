@@ -22,8 +22,12 @@ export function AnalyticsPage() {
                 <StatsCards key={stat.label} stat={stat} loading={loading} />
               ))}
             </div>
-            {data && <AnalyticsSankey flows={data.flows} />}
-            {data && <DonutChart statusCounts={data?.statusCount} />}
+            {data && (
+              <div className="flex justify-center">
+                <AnalyticsSankey flows={data.flows} />
+                <DonutChart statusCounts={data?.statusCount} />
+              </div>
+            )}
           </>
         )}
       </div>
