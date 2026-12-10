@@ -1,5 +1,6 @@
 import { sankey, sankeyLeft } from "d3-sankey";
 import type { StatusFlow } from "@/types/analytics";
+import { STATUS_COLORS } from "@/lib/status-colors";
 
 export const WIDTH = 1000;
 export const HEIGHT = 440;
@@ -13,13 +14,13 @@ const STAGE_RANK: Record<string, number> = {
 };
 
 export const NODE_STYLE: Record<string, { label: string; color: string }> = {
-  applied: { label: "Applications", color: "#a8a29e" },
-  interview: { label: "Interviews", color: "#f59e0b" },
-  offer: { label: "Offers", color: "#14b8a6" },
-  "rejected-applied": { label: "Rejected", color: "#4e79a7" },
-  "no response": { label: "No answer", color: "#ef4444" },
-  "rejected-interview": { label: "No offer", color: "#e15759" },
-  "rejected-offer": { label: "Offer lost", color: "#eab308" },
+  applied: { label: "Applications", color: STATUS_COLORS.applied },
+  interview: { label: "Interviews", color: STATUS_COLORS.interview },
+  offer: { label: "Offers", color: STATUS_COLORS.offer },
+  "rejected-applied": { label: "Rejected", color: STATUS_COLORS.rejected },
+  "no response": { label: "No answer", color: STATUS_COLORS["no response"] },
+  "rejected-interview": { label: "No offer", color: STATUS_COLORS.rejected },
+  "rejected-offer": { label: "Offer lost", color: STATUS_COLORS.rejected },
 };
 
 const targetKey = (f: StatusFlow) =>

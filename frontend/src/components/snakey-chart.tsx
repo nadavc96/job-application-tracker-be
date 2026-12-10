@@ -42,7 +42,7 @@ export function AnalyticsSankey({ flows }: { flows: StatusFlow[] }) {
             fill="none"
             stroke={NODE_STYLE[l.colorKey]?.color}
             strokeWidth={Math.max(1, l.width)}
-            strokeOpacity={0.4}
+            // strokeOpacity={0.4}
           />
         ))}
 
