@@ -6,4 +6,10 @@ export type APPLICATION = {
   url: string | null;
 };
 
-export const STATUSES = ["applied", "interview", "offer", "rejected"];
+export const STATUSES = [
+  "applied",
+  "interview",
+  "offer",
+  "rejected",
+  "accepted",
+];
