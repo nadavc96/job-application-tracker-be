@@ -9,6 +9,7 @@ const STAGE_RANK: Record<string, number> = {
   applied: 0,
   interview: 1,
   offer: 2,
+  accepted: 3,
   rejected: 3,
   "no response": 3,
 };
@@ -17,6 +18,7 @@ export const NODE_STYLE: Record<string, { label: string; color: string }> = {
   applied: { label: "Applications", color: STATUS_COLORS.applied },
   interview: { label: "Interviews", color: STATUS_COLORS.interview },
   offer: { label: "Offers", color: STATUS_COLORS.offer },
+  accepted: { label: "Accepted", color: STATUS_COLORS.accepted },
   "rejected-applied": { label: "Rejected", color: STATUS_COLORS.rejected },
   "no response": { label: "No answer", color: STATUS_COLORS["no response"] },
   "rejected-interview": { label: "No offer", color: STATUS_COLORS.rejected },
