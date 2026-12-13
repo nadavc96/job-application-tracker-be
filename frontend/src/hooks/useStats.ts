@@ -23,7 +23,7 @@ export function useDashboardStats(applications: APPLICATION[]) {
       },
       {
         label: "Active",
-        value: applications.length - count("rejected"),
+        value: applications.length - count("rejected") - count("accepted"),
         icon: Activity,
       },
       {
