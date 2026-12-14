@@ -10,11 +10,17 @@ import {
   validateAddApplication,
   validateDeleteApplication,
   validateEditApplication,
+  validateGetAllApplications,
 } from "../middleware/validation";
 
 const router = Router();
 
-router.get("/applications", authenticateUser, getAllApplications);
+router.get(
+  "/applications",
+  authenticateUser,
+  validateGetAllApplications,
+  getAllApplications,
+);
 router.post(
   "/applications",
   authenticateUser,

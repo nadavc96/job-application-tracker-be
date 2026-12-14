@@ -5,14 +5,30 @@ import {
   deleteApplicationFromDB,
   editApplicationInDB,
   getApplicationStatus,
+  getUserApplicationsPage,
 } from "../repositories/application-repo";
 import { insertStatusHistory } from "../repositories/status-history-repo";
 import { Application } from "../types/application";
 
 export async function getAllApplications(
   userid: string,
-): Promise<Application[]> {
-  return await getUserApplications(userid);
+  page: number,
+  limit: number,
+  search?: string,
+): Promise<{
+  items: Application[];
+  total: number;
+  page: number;
+  limit: number;
+}> {
+  const offset = (page - 1) * limit;
+  const { items, total } = await getUserApplicationsPage(
+    userid,
+    limit,
+    offset,
+    search,
+  );
+  return { items, total, page, limit };
 }
 
 export async function addApplication(

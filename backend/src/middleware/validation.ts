@@ -4,6 +4,7 @@ import {
   addApplicationSchema,
   deleteApplicationSchema,
   editApplicationSchema,
+  getApplicationsSchema,
 } from "../schemas/applications-schemas";
 
 export function validateAuth(req: Request, res: Response, next: NextFunction) {
@@ -75,5 +76,25 @@ export function validateEditApplication(
     });
   }
 
+  next();
+}
+
+export function validateGetAllApplications(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  const result = getApplicationsSchema.safeParse(req.query);
+
+  if (!result.success) {
+    return res.status(400).json({
+      errors: result.error.issues.map((issue) => ({
+        field: issue.path[0],
+        message: issue.message,
+      })),
+    });
+  }
+
+  res.locals.query = result.data;
   next();
 }

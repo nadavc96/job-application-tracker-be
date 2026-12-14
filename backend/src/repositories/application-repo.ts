@@ -3,6 +3,36 @@ import type { Queryable } from "../types/db";
 import type { Application } from "../types/application";
 import { StatusCount } from "../types/analytic-response";
 
+export async function getUserApplicationsPage(
+  userid: string,
+  limit: number,
+  offset: number,
+  search?: string,
+): Promise<{ items: Application[]; total: number }> {
+  const pattern = search ? `%${search.replace(/[\\%_]/g, "\\$&")}%` : null;
+  const values = [userid, pattern];
+
+  const result = await pool.query<Application>(
+    `SELECT id AS "appID", company_name AS "companyName", job_title AS role, status, job_url AS "url"
+    FROM applications
+    WHERE user_id = $1
+      AND ($2::text IS NULL OR company_name ILIKE $2 OR job_title ILIKE $2)
+    ORDER BY applied_at DESC, id DESC
+    LIMIT $3 OFFSET $4`,
+    [...values, limit, offset],
+  );
+
+  const count = await pool.query<{ total: number }>(
+    `SELECT COUNT(*)::int AS total
+    FROM applications
+    WHERE user_id = $1
+      AND ($2::text IS NULL OR company_name ILIKE $2 OR job_title ILIKE $2)`,
+    values,
+  );
+
+  return { items: result.rows, total: count.rows[0]?.total ?? 0 };
+}
+
 export async function getUserApplications(
   userid: string,
 ): Promise<Application[]> {

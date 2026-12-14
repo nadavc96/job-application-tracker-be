@@ -3,9 +3,15 @@ import * as applicationService from "../services/applications-service";
 import { AppError } from "../app-error";
 
 export async function getAllApplications(req: Request, res: Response) {
-  const applications = await applicationService.getAllApplications(req.userid!);
+  const { page, limit, search } = res.locals.query;
+  const result = await applicationService.getAllApplications(
+    req.userid!,
+    page,
+    limit,
+    search,
+  );
 
-  return res.status(200).json(applications);
+  return res.status(200).json(result);
 }
 
 export async function addApplication(req: Request, res: Response) {
