@@ -4,6 +4,7 @@ import {
   deleteApplicationFromDB,
   editApplicationInDB,
   getApplicationStatus,
+  getStatusCount,
   getUserApplicationsPage,
 } from "../repositories/application-repo";
 import { insertStatusHistory } from "../repositories/status-history-repo";
@@ -84,4 +85,10 @@ export async function editApplication(
 
     return updated;
   });
+}
+
+export async function getDashboardStats(
+  userID: string,
+): Promise<{ status: string; count: number }> {
+  return await getStatusCount(userID);
 }

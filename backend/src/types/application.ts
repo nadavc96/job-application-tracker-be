@@ -6,3 +6,5 @@ export type Application = {
   status: "applied" | "interview" | "offer" | "rejected" | "accepted";
   jobURL: string | undefined;
 };
+
+export type DashboardStats = { status: string; count: number };

@@ -69,3 +69,9 @@ export async function editApplication(
 
   return res.status(200).json({ message: "Appliction edited successfully." });
 }
+
+export async function getDashboardStats(req: Request, res: Response) {
+  const stats = await applicationService.getDashboardStats(req.userid!);
+
+  return res.status(200).json(stats);
+}

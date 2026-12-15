@@ -12,9 +12,11 @@ import {
   validateEditApplication,
   validateGetAllApplications,
 } from "../middleware/validation";
+import { getDashboardStats } from "../services/applications-service";
 
 const router = Router();
 
+router.get("/applications/stats", authenticateUser, getDashboardStats);
 router.get(
   "/applications",
   authenticateUser,
