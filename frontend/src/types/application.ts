@@ -13,3 +13,10 @@ export const STATUSES = [
   "rejected",
   "accepted",
 ];
+
+export type APPLICATIONPAGE = {
+  items: APPLICATION[];
+  total: number;
+  page: number;
+  limit: number;
+};
