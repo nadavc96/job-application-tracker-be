@@ -146,7 +146,6 @@ export async function getActiveStatusCount(
 export async function getStatusCount(
   userID: string,
 ): Promise<DashboardStats[]> {
-  console.log("type:", typeof userID);
   const result = await pool.query<DashboardStats>(
     `SELECT status, COUNT(*)::int AS count
       FROM applications
