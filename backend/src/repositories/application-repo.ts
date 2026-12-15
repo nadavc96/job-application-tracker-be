@@ -33,19 +33,6 @@ export async function getUserApplicationsPage(
   return { items: result.rows, total: count.rows[0]?.total ?? 0 };
 }
 
-export async function getUserApplications(
-  userid: string,
-): Promise<Application[]> {
-  const result = await pool.query<Application>(
-    `SELECT id as "appID", company_name AS "companyName", job_title AS role, status, job_url AS "url"
-    FROM applications
-    WHERE user_id = $1`,
-    [userid],
-  );
-
-  return result.rows;
-}
-
 export async function addUserApplicationToDB(
   companyName: string,
   jobTitle: string,
@@ -150,6 +137,20 @@ export async function getActiveStatusCount(
     FROM applications
     WHERE user_id = $1 AND status IN ('applied', 'interview', 'offer')
     GROUP BY status`,
+    [userID],
+  );
+
+  return result.rows;
+}
+
+export async function getStatusCount(
+  userID: string,
+): Promise<{ status: string; count: number }[]> {
+  const result = await pool.query<{ status: string; count: number }>(
+    `SELECT status, COUNT(*)::int AS count
+      FROM applications
+      WHERE user_id = $1
+      GROUP BY status;`,
     [userID],
   );
 

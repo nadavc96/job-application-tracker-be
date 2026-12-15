@@ -1,6 +1,5 @@
 import { withTransaction } from "../db";
 import {
-  getUserApplications,
   addUserApplicationToDB,
   deleteApplicationFromDB,
   editApplicationInDB,
