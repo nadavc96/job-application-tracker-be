@@ -1,6 +1,6 @@
 import { pool } from "../db";
 import type { Queryable } from "../types/db";
-import type { Application } from "../types/application";
+import type { Application, DashboardStats } from "../types/application";
 import { StatusCount } from "../types/analytic-response";
 
 export async function getUserApplicationsPage(
@@ -145,8 +145,9 @@ export async function getActiveStatusCount(
 
 export async function getStatusCount(
   userID: string,
-): Promise<{ status: string; count: number }[]> {
-  const result = await pool.query<{ status: string; count: number }>(
+): Promise<DashboardStats[]> {
+  console.log("type:", typeof userID);
+  const result = await pool.query<DashboardStats>(
     `SELECT status, COUNT(*)::int AS count
       FROM applications
       WHERE user_id = $1

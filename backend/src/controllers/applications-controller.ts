@@ -71,7 +71,8 @@ export async function editApplication(
 }
 
 export async function getDashboardStats(req: Request, res: Response) {
-  const stats = await applicationService.getDashboardStats(req.userid!);
+  const userid = req.userid!;
+  const stats = await applicationService.getDashboardStats(userid);
 
   return res.status(200).json(stats);
 }

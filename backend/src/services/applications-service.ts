@@ -8,7 +8,7 @@ import {
   getUserApplicationsPage,
 } from "../repositories/application-repo";
 import { insertStatusHistory } from "../repositories/status-history-repo";
-import { Application } from "../types/application";
+import { Application, DashboardStats } from "../types/application";
 
 export async function getAllApplications(
   userid: string,
@@ -89,6 +89,6 @@ export async function editApplication(
 
 export async function getDashboardStats(
   userID: string,
-): Promise<{ status: string; count: number }> {
+): Promise<DashboardStats[]> {
   return await getStatusCount(userID);
 }
