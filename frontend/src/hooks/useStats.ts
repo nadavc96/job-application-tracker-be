@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
   Briefcase,
@@ -7,23 +7,41 @@ import {
   Handshake,
 } from "lucide-react";
 import type { AnalyticsResponse } from "@/types/analytics";
-import type { APPLICATION } from "@/types/application";
-import type { STATS } from "@/types/stats";
+// import type { APPLICATION } from "@/types/application";
+import type { STATS, StatusCount } from "@/types/stats";
+import { getDashboardStats } from "@/lib/api/applications";
 
-export function useDashboardStats(applications: APPLICATION[]) {
-  return useMemo<STATS[]>(() => {
+export function useDashboardStats() {
+  const [counts, setCounts] = useState<StatusCount[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const fetchStats = useCallback(async () => {
+    try {
+      const data = await getDashboardStats();
+      setCounts(data);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchStats();
+  }, [fetchStats]);
+
+  const stats = useMemo<STATS[]>(() => {
     const count = (status: string) =>
-      applications.filter((a) => a.status === status).length;
+      counts.find((c) => c.status === status)?.count ?? 0;
+    const total = counts.reduce((sum, c) => sum + c.count, 0);
 
     return [
       {
         label: "Total Applications",
-        value: applications.length,
+        value: total,
         icon: Briefcase,
       },
       {
         label: "Active",
-        value: applications.length - count("rejected") - count("accepted"),
+        value: total - count("rejected") - count("accepted"),
         icon: Activity,
       },
       {
@@ -39,7 +57,9 @@ export function useDashboardStats(applications: APPLICATION[]) {
         color: "text-green-600",
       },
     ];
-  }, [applications]);
+  }, [counts]);
+
+  return { stats, loading, refetch: fetchStats };
 }
 
 export function useAnalyticsStats(data: AnalyticsResponse | null) {
