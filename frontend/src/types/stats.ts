@@ -7,3 +7,5 @@ export type STATS = {
   color?: string;
   suffix?: string;
 };
+
+export type StatusCount = { status: string; count: number };

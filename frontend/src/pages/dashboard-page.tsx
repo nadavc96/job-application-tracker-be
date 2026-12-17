@@ -4,35 +4,43 @@ import { StatsCards } from "@/components/stats-card";
 import { useApplications } from "@/hooks/useApplications";
 import { useDashboardStats } from "@/hooks/useStats";
 import type { APPLICATION } from "@/types/application";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 export function DashboardPage() {
+  const [searchTerm, setSearchTerm] = useState<string>("");
   const {
     applications,
+    page,
+    setPage,
+    totalPages,
     loading,
     error,
     updateApplication,
     addApplication,
     removeApplication,
-  } = useApplications();
-  const [searchTerm, setSearchTerm] = useState<string>("");
-  const stats = useDashboardStats(applications);
+  } = useApplications(searchTerm);
+  const {
+    stats,
+    loading: statsLoad,
+    refetch: refetchStats,
+  } = useDashboardStats();
 
-  const filteredApplications = useMemo<APPLICATION[]>(() => {
-    const q = searchTerm.trim().toLowerCase();
-    if (!q) return applications;
-
-    return applications.filter(
-      (app) =>
-        app.companyName?.toLowerCase().includes(q) ||
-        app.role?.toLowerCase().includes(q),
-    );
-  }, [applications, searchTerm]);
-
+  const handleAdd = async () => {
+    await addApplication();
+    await refetchStats();
+  };
+  const handleDelete = async () => {
+    await removeApplication();
+    await refetchStats();
+  };
+  const handleUpdate = (appID: string, changes: Partial<APPLICATION>) => {
+    updateApplication(appID, changes);
+    refetchStats();
+  };
   return (
     <>
       <Navbar
-        addApplication={addApplication}
+        addApplication={handleAdd}
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
       />
@@ -45,7 +53,7 @@ export function DashboardPage() {
         </div>
         <div className="flex flex-wrap justify-center gap-20">
           {stats.map((stat) => (
-            <StatsCards key={stat.label} stat={stat} loading={loading} />
+            <StatsCards key={stat.label} stat={stat} loading={statsLoad} />
           ))}
         </div>
         {error ? (
@@ -54,11 +62,14 @@ export function DashboardPage() {
           </p>
         ) : (
           <ApplicationTable
-            applications={filteredApplications}
+            applications={applications}
             loading={loading}
-            onUpdate={updateApplication}
-            onDelete={removeApplication}
+            onUpdate={handleUpdate}
+            onDelete={handleDelete}
             searchTerm={searchTerm}
+            page={page}
+            setPage={setPage}
+            totalPages={totalPages}
           />
         )}
       </div>
