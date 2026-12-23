@@ -34,7 +34,6 @@ export function Navbar({
             <span className="hidden sm:inline">Trackly</span>
           </Link>
 
-          {/* Nav: scrolls horizontally instead of hiding on small screens */}
           <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             <Link
               to={"/dashboard"}
