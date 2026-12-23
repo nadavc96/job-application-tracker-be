@@ -20,20 +20,43 @@ import { loginSchema } from "@/lib/schemas/auth-schema";
 import { useAuth } from "@/hooks/useAuth";
 import { useAuthForm } from "@/hooks/useAuthForm";
 import { setStoredAccessToken } from "@/lib/auth-token";
+import { useState } from "react";
+import { toast } from "sonner";
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   const { setAccessToken } = useAuth();
 
+  const doLogin = async (email: string, password: string) => {
+    try {
+      setLoading(true);
+      const result = await login(email, password);
+      setAccessToken(result);
+      setStoredAccessToken(result);
+      navigate("/dashboard");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const { error, handleSubmit } = useAuthForm(loginSchema, async (data) => {
-    const result = await login(data.email, data.password);
-    setAccessToken(result);
-    setStoredAccessToken(result);
-    navigate("/dashboard");
+    doLogin(data.email, data.password);
   });
+
+  const handleDemo = async () => {
+    try {
+      await doLogin(
+        import.meta.env.VITE_DEMO_EMAIL,
+        import.meta.env.VITE_DEMO_PASSWORD,
+      );
+    } catch {
+      toast.error("Couldn't start the demo. Please try again.");
+    }
+  };
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -76,11 +99,17 @@ export function LoginForm({
                 </p>
               )}
               <Field>
-                <Button type="submit">Login</Button>
-                {/* maybe change to try demo */}
-                {/* <Button variant="outline" type="button">
-                  Login with Google
-                </Button> */}
+                <Button type="submit" disabled={loading}>
+                  Login
+                </Button>
+                <Button
+                  variant="outline"
+                  type="button"
+                  disabled={loading}
+                  onClick={handleDemo}
+                >
+                  Try Demo
+                </Button>
                 <FieldDescription className="text-center">
                   Don&apos;t have an account?{" "}
                   <Link to={"/register"}>Sign up</Link>

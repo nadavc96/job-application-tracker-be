@@ -30,10 +30,8 @@ export function Navbar({
             to={"/dashboard"}
             className="flex items-center gap-2 font-semibold text-sm shrink-0"
           >
-            <div className="h-6.5 w-6.5 rounded-md bg-foreground flex items-center justify-center shrink-0">
-              {/* logo mark */}
-            </div>
-            <span className="hidden xs:inline">Trackly</span>
+            <img src="/favicon.svg" alt="" className="h-6.5 w-6.5 shrink-0" />
+            <span className="hidden sm:inline">Trackly</span>
           </Link>
 
           {/* Nav: scrolls horizontally instead of hiding on small screens */}
