@@ -5,6 +5,7 @@ import LoginPage from "./pages/login-page";
 import { DashboardPage } from "./pages/dashboard-page";
 import { Toaster } from "@/components/ui/sonner";
 import { AnalyticsPage } from "./pages/analytics-page";
+import { ProtectedRoute } from "./components/protected-route";
 
 function App() {
   return (
@@ -13,8 +14,11 @@ function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<SignUpPage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/analytics" element={<AnalyticsPage />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/analytics" element={<AnalyticsPage />} />
+        </Route>
       </Routes>
     </AuthProvider>
   );
