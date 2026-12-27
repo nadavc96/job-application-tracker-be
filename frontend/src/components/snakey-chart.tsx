@@ -5,6 +5,32 @@ import type { StatusFlow } from "@/types/analytics";
 
 const linkPath = sankeyLinkHorizontal();
 
+const labelOf = (id: string) => NODE_STYLE[id]?.label ?? id;
+
+const MAIN_STAGES = ["applied", "interview", "offer", "accepted"];
+
+// spacer ids look like "via:<source>><target>"
+function viaInfo(viaId: string) {
+  const [source, target] = viaId.slice(4).split(">");
+  const skipped = MAIN_STAGES.slice(
+    MAIN_STAGES.indexOf(source) + 1,
+    MAIN_STAGES.indexOf(target),
+  );
+  return { source, target, skipped };
+}
+
+function linkTooltip(l: any): string {
+  const ids: string[] = [l.source.id, l.target.id];
+  const via = ids.find((id) => id.startsWith("via:"));
+
+  const { source, target, skipped } = via
+    ? viaInfo(via)
+    : { source: ids[0], target: ids[1], skipped: [] as string[] };
+
+  const note = skipped.length ? ` (skipped ${skipped.join(", ")})` : "";
+  return `${labelOf(source)} → ${labelOf(target)}${note}: ${l.value}`;
+}
+
 export function AnalyticsSankey({ flows }: { flows: StatusFlow[] }) {
   const graph = useMemo(() => buildSankeyGraph(flows), [flows]);
 
@@ -42,23 +68,40 @@ export function AnalyticsSankey({ flows }: { flows: StatusFlow[] }) {
             fill="none"
             stroke={NODE_STYLE[l.colorKey]?.color}
             strokeWidth={Math.max(1, l.width)}
-          />
+          >
+            <title>{linkTooltip(l)}</title>
+          </path>
         ))}
 
         {graph.nodes.map((n: any) => {
-          // spacer node: draw it as part of the link band
+          // spacer node: draw it as part of the link band, with a small label
           if (n.id.startsWith("via:")) {
-            const target = n.id.split(">")[1];
+            const { target, skipped } = viaInfo(n.id);
             return (
-              <rect
-                key={n.id}
-                x={n.x0}
-                y={n.y0}
-                width={n.x1 - n.x0}
-                height={n.y1 - n.y0}
-                fill={NODE_STYLE[target]?.color}
-                fillOpacity={0.4}
-              />
+              <g key={n.id}>
+                <rect
+                  x={n.x0}
+                  y={n.y0}
+                  width={n.x1 - n.x0}
+                  height={n.y1 - n.y0}
+                  fill={NODE_STYLE[target]?.color}
+                  fillOpacity={0.4}
+                />
+                <text
+                  x={n.x1 + 8}
+                  y={n.y1 + 16}
+                  textAnchor="start"
+                  dominantBaseline="middle"
+                  fontSize={12}
+                  fill="currentColor"
+                  fillOpacity={0.8}
+                  stroke="var(--background)"
+                  strokeWidth={3}
+                  paintOrder="stroke"
+                >
+                  Skipped {skipped.join(", ")} ({n.value})
+                </text>
+              </g>
             );
           }
 
