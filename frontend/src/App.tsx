@@ -6,6 +6,7 @@ import { DashboardPage } from "./pages/dashboard-page";
 import { Toaster } from "@/components/ui/sonner";
 import { AnalyticsPage } from "./pages/analytics-page";
 import { ProtectedRoute } from "./components/protected-route";
+import { NotFoundPage } from "./pages/not-found-page";
 
 function App() {
   return (
@@ -19,6 +20,8 @@ function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/analytics" element={<AnalyticsPage />} />
         </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </AuthProvider>
   );

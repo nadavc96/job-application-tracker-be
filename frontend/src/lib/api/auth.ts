@@ -28,3 +28,12 @@ export async function logout() {
 
   return response.data;
 }
+
+export async function refresh(): Promise<string> {
+  const response = await api({
+    method: "post",
+    url: "/auth/refresh",
+  });
+
+  return response.data.accessToken;
+}

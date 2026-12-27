@@ -1,3 +1,4 @@
+import { refresh } from "@/lib/api/auth";
 import { registerLogoutHandler, setStoredAccessToken } from "@/lib/auth-token";
 import { type ReactNode, createContext, useEffect, useState } from "react";
 
@@ -7,6 +8,7 @@ interface AuthProviderProp {
 type AuthContextType = {
   accessToken: string | null;
   setAccessToken: (token: string | null) => void;
+  initializing: boolean;
 };
 
 export const AuthContext = createContext<AuthContextType | undefined>(
@@ -15,11 +17,24 @@ export const AuthContext = createContext<AuthContextType | undefined>(
 
 export function AuthProvider({ children }: AuthProviderProp) {
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [initializing, setInitializing] = useState(true);
 
   useEffect(() => {
-    if (accessToken !== null) {
-      registerLogoutHandler(() => setAccessToken(null));
-    }
+    registerLogoutHandler(() => setAccessToken(null));
+  }, []);
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const token = await refresh();
+        setStoredAccessToken(token);
+        setAccessToken(token);
+      } catch {
+        setAccessToken(null);
+      } finally {
+        setInitializing(false);
+      }
+    })();
   }, []);
 
   useEffect(() => {
@@ -27,7 +42,7 @@ export function AuthProvider({ children }: AuthProviderProp) {
   }, [accessToken]);
 
   return (
-    <AuthContext.Provider value={{ accessToken, setAccessToken }}>
+    <AuthContext.Provider value={{ accessToken, setAccessToken, initializing }}>
       {children}
     </AuthContext.Provider>
   );
