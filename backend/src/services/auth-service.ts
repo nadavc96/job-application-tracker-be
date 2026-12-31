@@ -6,7 +6,7 @@ import {
   getUserByEmail,
   userExistByID,
 } from "../repositories/auth-repo";
-import { PublicUser, User } from "../types/user";
+import { PublicUser } from "../types/user";
 import { generateTokens, getRefreshTokenPayload } from "../utils/jwt";
 import { AppError } from "../app-error";
 import {

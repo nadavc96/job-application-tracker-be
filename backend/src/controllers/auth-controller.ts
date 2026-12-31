@@ -1,16 +1,6 @@
 import { Request, Response } from "express";
-import bcrypt from "bcrypt";
-import { User } from "../types/user";
-import {
-  userExistsByEmail,
-  addUserToDB,
-  getUserByEmail,
-  userExistByID,
-} from "../repositories/auth-repo";
 import * as authService from "../services/auth-service";
-import { generateTokens, getRefreshTokenPayload } from "../utils/jwt";
 import { setRefreshTokenCookie } from "../utils/cookies";
-import { AppError } from "../app-error";
 
 const saltRounds: number = 10;
 

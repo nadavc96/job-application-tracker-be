@@ -59,7 +59,6 @@ export function ApplicationTable({
                   {searchTerm?.trim()
                     ? `No applications match "${searchTerm}".`
                     : "No applications yet"}
-                  {/* No applications yet. */}
                 </TableCell>
               </TableRow>
             ) : (

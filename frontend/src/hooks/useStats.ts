@@ -7,7 +7,6 @@ import {
   Handshake,
 } from "lucide-react";
 import type { AnalyticsResponse } from "@/types/analytics";
-// import type { APPLICATION } from "@/types/application";
 import type { STATS, StatusCount } from "@/types/stats";
 import { getDashboardStats } from "@/lib/api/applications";
 

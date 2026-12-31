@@ -68,7 +68,7 @@ export function buildSankeyGraph(flows: StatusFlow[]) {
     .nodeAlign(sankeyLeft)
     .nodeSort(
       (a: any, b: any) => +(b.id === "accepted") - +(a.id === "accepted"),
-    ) // <- new
+    )
     .nodeWidth(16)
     .nodePadding(36)
     .extent([

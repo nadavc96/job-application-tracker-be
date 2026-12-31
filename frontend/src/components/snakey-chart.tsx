@@ -9,7 +9,6 @@ const labelOf = (id: string) => NODE_STYLE[id]?.label ?? id;
 
 const MAIN_STAGES = ["applied", "interview", "offer", "accepted"];
 
-// spacer ids look like "via:<source>><target>"
 function viaInfo(viaId: string) {
   const [source, target] = viaId.slice(4).split(">");
   const skipped = MAIN_STAGES.slice(
